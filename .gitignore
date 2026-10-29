@@ -1,0 +1,4 @@
+# What the build makes
+build/
+.DS_Store
+__pycache__/

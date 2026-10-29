@@ -1,0 +1,3 @@
+[submodule "fdtp"]
+	path = fdtp
+	url = https://github.com/yasoteien/fdtp.git
