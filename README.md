@@ -12,6 +12,7 @@ FDTM は、ポメラ DM250 用のファイラー [FDTP](https://github.com/yasot
 
 - FD のキーで動くファイラー（コピー・移動・削除・名前の変更・ツリー・書庫など）
 - Finder と同じクリック・ドラッグ＆ドロップ
+- 装丁本モード（1.20 から）: 原稿やカクヨムのバックアップの zip、`Pomera_memo` をコピーしたフォルダを、縦書きの本として読めます（フォントは macOS のヒラギノ明朝）。出版社向けの Word ファイルへの書き出しもできます
 - LocalSend で、iPhone・ポメラ（FDTP）・Windows とファイルを送り合える。相手がブラウザで受け取る事もできる
 - テキスト・画像は FDTM の中で見る（iPhone の写真の HEIC は、Homebrew の libheif を入れると開ける: `brew install libheif`）。PDF・Word・Excel・PowerPoint は Mac のアプリで開く
 

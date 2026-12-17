@@ -16,17 +16,23 @@ beside the library that made them. Then each copied library is signed
 (ad hoc; the app is signed afterwards by the Makefile). So the app runs on
 a Mac without Homebrew (docs/FDTP_MACOS.md). The license files of each
 library's package (Homebrew's Cellar/NAME/VERSION: LICENSE*, COPYING*,
-NOTICE*) go to APP/Contents/Resources/licenses/NAME-VERSION/, as their
+NOTICE*, LICENCE*, and a license text named by its SPDX id such as glib's
+LGPL-2.1-or-later.txt) go to APP/Contents/Resources/licenses/NAME-VERSION/, as their
 licenses ask of a binary copy. Only the standard library and
 the Xcode command line tools are used.
 """
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 
 SYSTEM = ('/usr/lib/', '/System/')
+# A license file: LICENSE*, LICENCE*, COPYING*, NOTICE*, or the text of a
+# license named by its SPDX id (glib keeps only LGPL-2.1-or-later.txt).
+LICENSE_NAME = re.compile(r'^(LICEN[CS]E|COPYING|NOTICE)|^(L?GPL|AGPL|MIT|BSD|Apache|MPL|Zlib|ISC|BSL|Unicode)[-A-Za-z0-9.+]*\.(txt|md)$',
+                          re.IGNORECASE)
 
 
 def deps(path):
@@ -56,7 +62,7 @@ def licenses(real, out):
         return None
     i = parts.index('Cellar')
     keg = Path(*parts[:i + 3])
-    files = [f for f in keg.iterdir() if f.is_file() and f.name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE'))]
+    files = [f for f in keg.iterdir() if f.is_file() and LICENSE_NAME.match(f.name)]
     if not files:
         sys.exit(f'bundle_dylibs: no license file in {keg}')
     dest = out / f'{parts[i + 1]}-{parts[i + 2]}'

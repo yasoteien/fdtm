@@ -32,13 +32,16 @@ $(BUILD)/FDTM.icns: $(MAC_DIR)/packaging/macos/gen_icns.py $(MAC_DIR)/packaging/
 # Finder launch has no Homebrew in PATH). The libraries from outside macOS
 # (Homebrew's OpenSSL, libjpeg ...) go into Contents/Frameworks
 # (packaging/macos/bundle_dylibs.py), so that the app runs without
-# Homebrew. The version comes from src/version.h.
+# Homebrew. The version comes from src/version.h. The book mode's pictures
+# (BOOK_ART_DIR) go to Contents/share/fdtp/book, where book_art.c's
+# book_art_dir looks from Contents/MacOS/fdtm (PREFIX/share/fdtp/book).
 $(BUILD)/FDTM.app: $(BUILD)/fdtp-mac $(LOCALSEND_EXE) $(BUILD)/FDTM.icns $(MAC_DIR)/packaging/macos/Info.plist $(MAC_DIR)/packaging/macos/bundle_dylibs.py $(APP_DIR)/src/version.h
 	rm -rf $@ $(BUILD)/FDTP.app && mkdir -p $@/Contents/MacOS $@/Contents/Resources
 	sed "s/@VERSION@/$$(sed -n 's/^#define FDTP_VERSION "\(.*\)"/\1/p' $(APP_DIR)/src/version.h)/" $(MAC_DIR)/packaging/macos/Info.plist >$@/Contents/Info.plist
 	cp $(BUILD)/fdtp-mac $@/Contents/MacOS/fdtm
 	cp $(BUILD)/FDTM.icns $@/Contents/Resources/FDTM.icns
 	$(if $(LOCALSEND_EXE),cp $(LOCALSEND_EXE) $@/Contents/MacOS/fdtp-localsend)
+	$(if $(BOOK_ART_DIR),mkdir -p $@/Contents/share/fdtp/book && cp $(BOOK_ART_DIR)/*.rgba $@/Contents/share/fdtp/book/)
 	python3 -B $(MAC_DIR)/packaging/macos/bundle_dylibs.py $@
 	codesign --force --sign - $@
 mac: $(BUILD)/FDTM.app

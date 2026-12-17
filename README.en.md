@@ -12,6 +12,7 @@ FDTM is the macOS version of [FDTP](https://github.com/yasoteien/fdtp), a filer 
 
 - A filer worked with FD's keys (copy, move, delete, rename, tree, archives ...)
 - Clicks and drag and drop as in the Finder
+- The book mode (from 1.20): manuscripts, Kakuyomu's backup zip and copies of `Pomera_memo` read as vertical books (with macOS's Hiragino Mincho); export to a publisher's Word document
 - LocalSend: send and receive files with an iPhone, a Pomera (FDTP) or Windows; the other side can also take them with a web browser
 - Text and pictures are shown in FDTM (HEIC, the iPhone's photos, with Homebrew's libheif: `brew install libheif`); PDF, Word, Excel and PowerPoint files open in the Mac's applications
 
